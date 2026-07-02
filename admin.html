@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-панель ObedTime | WordPress-style Editor</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root { --admin-primary: #0073aa; --admin-bg: #f0f0f1; }
+        body { background: var(--admin-bg); }
+        .admin-container { padding: 40px 0; max-width: 1100px; margin: auto; }
+        .tab-buttons { margin-bottom: 20px; display: flex; gap: 5px; flex-wrap: wrap; background: #fff; padding: 10px; border-radius: 5px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .tab-buttons .btn { background: transparent; color: #555; border: 1px solid #ccc; padding: 8px 15px; font-size: 0.9rem; }
+        .tab-buttons .btn:hover { background: #f6f7f7; }
+        .tab-buttons .btn.active { background: var(--admin-primary); color: white; border-color: var(--admin-primary); }
+        
+        .tab-content { display: none; background: white; padding: 30px; border-radius: 5px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-top: 4px solid var(--admin-primary); }
+        .tab-active { display: block; }
+        
+        .lead-card { background: #fff; padding: 20px; margin-bottom: 15px; border-radius: 3px; border: 1px solid #ccd0d4; border-left: 4px solid var(--primary-color); }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: 8px; color: #1d2327; font-size: 0.95rem; }
+        .form-group input, .form-group textarea { width: 100%; padding: 10px; border: 1px solid #8c8f94; border-radius: 3px; font-family: inherit; }
+        .form-group input:focus, .form-group textarea:focus { border-color: var(--admin-primary); outline: 2px solid transparent; box-shadow: 0 0 0 2px rgba(0,115,170,.3); }
+        
+        .item-row { border: 1px solid #ccd0d4; padding: 20px; margin-bottom: 20px; border-radius: 3px; position: relative; background: #f9f9f9; }
+        .btn-delete { background: #d63638; color: white; border: none; padding: 6px 12px; border-radius: 3px; cursor: pointer; float: right; font-size: 0.85rem; }
+        .btn-add { background: #2271b1; color: white; border: none; padding: 8px 16px; border-radius: 3px; cursor: pointer; margin-top: 10px; font-size: 0.9rem; }
+        .btn-add:hover { background: #135e96; }
+        
+        #login-section { text-align: center; margin-top: 100px; max-width: 400px; margin-left: auto; margin-right: auto; background: white; padding: 40px; border-radius: 5px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        #login-section h1 { font-size: 1.5rem; margin-bottom: 25px; }
+        
+        .lang-section { border-top: 1px solid #ddd; padding-top: 30px; margin-top: 40px; }
+        .lang-title { font-size: 1.2rem; font-weight: bold; background: #2271b1; color: white; display: inline-block; padding: 5px 15px; border-radius: 3px 3px 0 0; margin-bottom: 0; }
+        .lang-inner { border: 1px solid #2271b1; padding: 20px; border-radius: 0 3px 3px 3px; background: #fff; }
+        
+        .sticky-save { position: fixed; bottom: 20px; right: 20px; z-index: 1001; }
+        .btn-save { background: #00a32a; font-weight: bold; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+    </style>
+</head>
+<body>
+    <div id="login-section" class="container">
+        <h1>ObedTime Admin</h1>
+        <div class="form-group">
+            <input type="text" id="admin-username" placeholder="Логин">
+        </div>
+        <div class="form-group">
+            <input type="password" id="admin-password" placeholder="Пароль">
+        </div>
+        <button onclick="login()" class="btn" style="width: 100%; background: var(--admin-primary);">Войти</button>
+    </div>
+
+    <div id="admin-dashboard" class="admin-container" style="display: none;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h1>Управление Сайтом</h1>
+            <button onclick="logout()" class="btn" style="background: #d63638; padding: 8px 15px; font-size: 0.9rem;">Выйти</button>
+        </div>
+
+        <div class="tab-buttons">
+            <button onclick="showTab('leads')" id="btn-leads" class="btn active">Заказы / Лиды</button>
+            <button onclick="showTab('global')" id="btn-global" class="btn">Общие настройки</button>
+            <button onclick="showTab('content')" id="btn-content" class="btn">Контент (RU/UZ/EN)</button>
+        </div>
+
+        <div id="leads-tab" class="tab-content tab-active">
+            <h2>Новые заказы</h2>
+            <div id="leads-list">Загрузка...</div>
+        </div>
+
+        <div id="global-tab" class="tab-content">
+            <h2>Глобальные настройки</h2>
+            <div class="form-group">
+                <label>Логотип (URL изображения)</label>
+                <input type="text" id="g-logo">
+            </div>
+            <div class="form-group">
+                <label>Телефон</label>
+                <input type="text" id="g-phone">
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="text" id="g-email">
+            </div>
+            <div class="form-group">
+                <label>Адрес</label>
+                <input type="text" id="g-address">
+            </div>
+            <div class="form-group">
+                <label>Рабочее время</label>
+                <input type="text" id="g-hours">
+            </div>
+            <div class="form-group">
+                <label>Google Maps Embed URL</label>
+                <input type="text" id="g-mapUrl">
+            </div>
+            <div class="form-group">
+                <label>Фон Hero секции (URL)</label>
+                <input type="text" id="g-heroBg">
+            </div>
+        </div>
+
+        <div id="content-tab" class="tab-content">
+            <h2>Редактор Контента</h2>
+            <div id="lang-sections"></div>
+        </div>
+
+        <div class="sticky-save">
+            <button onclick="saveAll()" class="btn btn-save">СОХРАНИТЬ ВСЕ ИЗМЕНЕНИЯ</button>
+        </div>
+    </div>
+
+    <script>
+        let currentData = null;
+
+        function escapeHTML(str) {
+            if (!str) return "";
+            return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+        }
+
+        async function login() {
+            const username = document.getElementById('admin-username').value;
+            const password = document.getElementById('admin-password').value;
+            const res = await fetch('/api/admin/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, password })
+            });
+            if (res.ok) {
+                document.getElementById('login-section').style.display = 'none';
+                document.getElementById('admin-dashboard').style.display = 'block';
+                loadLeads();
+                loadContent();
+            } else {
+                alert('Неверный логин или пароль');
+            }
+        }
+
+        async function logout() {
+            await fetch('/api/admin/logout', { method: 'POST' });
+            location.reload();
+        }
+
+        function showTab(tab) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('tab-active'));
+            document.querySelectorAll('.tab-buttons .btn').forEach(el => el.classList.remove('active'));
+            document.getElementById(tab + '-tab').classList.add('tab-active');
+            document.getElementById('btn-' + tab).classList.add('active');
+        }
+
+        async function loadLeads() {
+            const res = await fetch('/api/admin/leads');
+            if (!res.ok) return;
+            const leads = await res.json();
+            const list = document.getElementById('leads-list');
+            list.innerHTML = leads.length === 0 ? '<p>Заказов пока нет.</p>' : 
+                leads.reverse().map(lead => `
+                    <div class="lead-card">
+                        <div style="font-size: 0.85rem; color: #666; margin-bottom: 10px;">${escapeHTML(new Date(lead.date).toLocaleString())}</div>
+                        <div style="font-weight: bold; margin-bottom: 5px;">${escapeHTML(lead.name)}</div>
+                        <div style="color: var(--admin-primary); margin-bottom: 10px;">${escapeHTML(lead.email)}</div>
+                        <div style="background: #f0f0f1; padding: 10px; border-radius: 3px; font-style: italic;">${escapeHTML(lead.message)}</div>
+                    </div>
+                `).join('');
+        }
+
+        async function loadContent() {
+            const res = await fetch('/api/content');
+            currentData = await res.json();
+            renderForm();
+        }
+
+        function renderForm() {
+            document.getElementById('g-logo').value = currentData.logo || '';
+            document.getElementById('g-phone').value = currentData.phone;
+            document.getElementById('g-email').value = currentData.email;
+            document.getElementById('g-address').value = currentData.address;
+            document.getElementById('g-hours').value = currentData.hours;
+            document.getElementById('g-mapUrl').value = currentData.mapUrl;
+            document.getElementById('g-heroBg').value = currentData.heroBg || '';
+
+            const langContainer = document.getElementById('lang-sections');
+            langContainer.innerHTML = '';
+
+            ['ru', 'uz', 'en'].forEach(lang => {
+                const section = document.createElement('div');
+                section.className = 'lang-section';
+                const data = currentData[lang];
+
+                section.innerHTML = `
+                    <div class="lang-title">${lang.toUpperCase()}</div>
+                    <div class="lang-inner">
+                        <div class="form-group"><label>Hero Заголовок</label><input type="text" id="${lang}-hero-title" value="${escapeHTML(data.hero.title)}"></div>
+                        <div class="form-group"><label>Hero Описание</label><textarea id="${lang}-hero-desc" rows="3">${escapeHTML(data.hero.description)}</textarea></div>
+                        <div class="form-group"><label>Заголовок "О нас"</label><input type="text" id="${lang}-about-title" value="${escapeHTML(data.about.title)}"></div>
+                        <div class="form-group"><label>Текст "О нас" (1)</label><textarea id="${lang}-about-text1" rows="3">${escapeHTML(data.about.text1)}</textarea></div>
+                        <div class="form-group"><label>Текст "О нас" (2)</label><textarea id="${lang}-about-text2" rows="3">${escapeHTML(data.about.text2)}</textarea></div>
+                        <div class="form-group"><label>Заголовок "Преимущества"</label><input type="text" id="${lang}-features-title" value="${escapeHTML(data.featuresTitle || '')}"></div>
+                        <div class="form-group"><label>Заголовок "Меню"</label><input type="text" id="${lang}-dishes-title" value="${escapeHTML(data.dishesTitle || '')}"></div>
+                        
+                        <h3>Статистика (Цифры)</h3>
+                        <div id="${lang}-stats-list"></div>
+                        <button class="btn-add" onclick="addItem('${lang}', 'stats')">+ Добавить</button>
+
+                        <h3 style="margin-top:30px;">Преимущества</h3>
+                        <div id="${lang}-features-list"></div>
+                        <button class="btn-add" onclick="addItem('${lang}', 'features')">+ Добавить</button>
+
+                        <h3 style="margin-top:30px;">Услуги</h3>
+                        <div id="${lang}-services-list"></div>
+                        <button class="btn-add" onclick="addItem('${lang}', 'services')">+ Добавить</button>
+
+                        <h3 style="margin-top:30px;">Блюда (Меню)</h3>
+                        <div id="${lang}-dishes-list"></div>
+                        <button class="btn-add" onclick="addItem('${lang}', 'dishes')">+ Добавить</button>
+                    </div>
+                `;
+                langContainer.appendChild(section);
+                renderItems(lang, 'stats');
+                renderItems(lang, 'features');
+                renderItems(lang, 'services');
+                renderItems(lang, 'dishes');
+            });
+        }
+
+        function renderItems(lang, type) {
+            const container = document.getElementById(`${lang}-${type}-list`);
+            if (!container) return;
+            container.innerHTML = '';
+            currentData[lang][type].forEach((item, index) => {
+                const row = document.createElement('div');
+                row.className = 'item-row';
+                let fields = '';
+                if (type === 'stats') {
+                    fields = `
+                        <div style="display:flex; gap:10px;">
+                            <input type="text" placeholder="Значение (напр. 100+)" value="${escapeHTML(item.value)}" onchange="updateItem('${lang}', '${type}', ${index}, 'value', this.value)">
+                            <input type="text" placeholder="Подпись" value="${escapeHTML(item.label)}" onchange="updateItem('${lang}', '${type}', ${index}, 'label', this.value)">
+                        </div>
+                    `;
+                } else if (type === 'features' || type === 'services') {
+                    fields = `
+                        <input type="text" placeholder="Иконка (Emoji или URL)" value="${escapeHTML(item.icon)}" onchange="updateItem('${lang}', '${type}', ${index}, 'icon', this.value)" style="margin-bottom:10px;">
+                        <input type="text" placeholder="Заголовок" value="${escapeHTML(item.title)}" onchange="updateItem('${lang}', '${type}', ${index}, 'title', this.value)" style="margin-bottom:10px;">
+                        <textarea placeholder="Описание" onchange="updateItem('${lang}', '${type}', ${index}, '${type==='services'?'desc':'desc'}', this.value)">${escapeHTML(item.desc || item.description)}</textarea>
+                    `;
+                } else if (type === 'dishes') {
+                    fields = `
+                        <input type="text" placeholder="Название блюда" value="${escapeHTML(item.name)}" onchange="updateItem('${lang}', '${type}', ${index}, 'name', this.value)" style="margin-bottom:10px;">
+                        <input type="text" placeholder="URL изображения" value="${escapeHTML(item.img)}" onchange="updateItem('${lang}', '${type}', ${index}, 'img', this.value)" style="margin-bottom:10px;">
+                        <textarea placeholder="Описание блюда" onchange="updateItem('${lang}', '${type}', ${index}, 'desc', this.value)">${escapeHTML(item.desc)}</textarea>
+                    `;
+                }
+                row.innerHTML = `<button class="btn-delete" onclick="deleteItem('${lang}', '${type}', ${index})">Удалить</button>` + fields;
+                container.appendChild(row);
+            });
+        }
+
+        function addItem(lang, type) {
+            const newItem = type === 'stats' ? { value: '', label: '' } : 
+                          (type === 'features' || type === 'services') ? { icon: '', title: '', desc: '' } : 
+                          { name: '', img: '', desc: '' };
+            currentData[lang][type].push(newItem);
+            renderItems(lang, type);
+        }
+
+        function deleteItem(lang, type, index) {
+            currentData[lang][type].splice(index, 1);
+            renderItems(lang, type);
+        }
+
+        function updateItem(lang, type, index, field, value) {
+            currentData[lang][type][index][field] = value;
+            // Fix for services 'description' vs 'desc' consistency
+            if (type === 'services' && field === 'desc') {
+                currentData[lang][type][index]['description'] = value;
+            }
+        }
+
+        async function saveAll() {
+            // Global
+            currentData.logo = document.getElementById('g-logo').value;
+            currentData.phone = document.getElementById('g-phone').value;
+            currentData.email = document.getElementById('g-email').value;
+            currentData.address = document.getElementById('g-address').value;
+            currentData.hours = document.getElementById('g-hours').value;
+            currentData.mapUrl = document.getElementById('g-mapUrl').value;
+            currentData.heroBg = document.getElementById('g-heroBg').value;
+
+            // Langs
+            ['ru', 'uz', 'en'].forEach(lang => {
+                currentData[lang].hero.title = document.getElementById(`${lang}-hero-title`).value;
+                currentData[lang].hero.description = document.getElementById(`${lang}-hero-desc`).value;
+                currentData[lang].about.title = document.getElementById(`${lang}-about-title`).value;
+                currentData[lang].about.text1 = document.getElementById(`${lang}-about-text1`).value;
+                currentData[lang].about.text2 = document.getElementById(`${lang}-about-text2`).value;
+                currentData[lang].dishesTitle = document.getElementById(`${lang}-dishes-title`).value;
+                currentData[lang].featuresTitle = document.getElementById(`${lang}-features-title`).value;
+            });
+
+            const res = await fetch('/api/admin/content', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(currentData)
+            });
+            if (res.ok) alert('Сайт успешно обновлен!');
+            else alert('Ошибка при сохранении');
+        }
+    </script>
+</body>
+</html>

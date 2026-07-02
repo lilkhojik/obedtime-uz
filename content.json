@@ -1,0 +1,144 @@
+{
+  "logo": "",
+  "phone": "+998 95 141 55 55",
+  "email": "info@obedtime.uz",
+  "address": "Ташкент, Мирзо-Улугбекский район, ул. Паркент, 10",
+  "hours": "Пн-Сб, 09:00 - 18:00",
+  "mapUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m13!1m1!2s41.311081,69.240562!5m2!1sru!2suz",
+  "heroBg": "https://images.unsplash.com/photo-1555244162-803834f70033?q=80&w=1600&auto=format&fit=crop",
+  "ru": {
+    "nav": ["Главная", "О нас", "Преимущества", "Услуги", "Меню", "Локация", "Контакты"],
+    "hero": {
+      "title": "ObedTime — Вкус Вашего Успеха!",
+      "description": "Лучший кейтеринг в Ташкенте. Мы доставляем не просто еду, а заботу о ваших сотрудниках и гостях. Свежайшие продукты, традиционные рецепты и безупречный сервис."
+    },
+    "about": {
+      "title": "О компании ObedTime",
+      "text1": "ObedTime — ведущий оператор корпоративного питания в Ташкенте. Мы начали свой путь с небольшой кухни, и за 5 лет выросли в надежного партнера для крупнейших компаний Узбекистана.",
+      "text2": "Наша миссия — сделать качественное и вкусное питание доступным в каждом офисе. Мы используем только локальные продукты 'Halal' и строго соблюдаем санитарные нормы."
+    },
+    "stats": [
+      { "value": "150+", "label": "Компаний на обслуживании" },
+      { "value": "1000+", "label": "Порций ежедневно" },
+      { "value": "50+", "label": "Профессиональных поваров" }
+    ],
+    "featuresTitle": "Почему выбирают нас?",
+    "features": [
+      { "icon": "⭐", "title": "Высокое качество", "desc": "Только свежие ингредиенты и строгий контроль." },
+      { "icon": "🚚", "title": "Быстрая доставка", "desc": "Всегда вовремя, горячим и аппетитным." },
+      { "icon": "📜", "title": "Разнообразное меню", "desc": "Более 200 блюд в нашем арсенале." },
+      { "icon": "💎", "title": "Индивидуальный подход", "desc": "Меню под ваш бюджет и предпочтения." }
+    ],
+    "services": [
+      { "icon": "🍱", "title": "Обеды в офис", "desc": "Сбалансированные комплексные обеды для сотрудников." },
+      { "icon": "🏢", "title": "Корпоративная столовая", "desc": "Полное управление вашей точкой питания." },
+      { "icon": "🥂", "title": "Фуршеты и Банкеты", "desc": "Организация праздников любого масштаба." },
+      { "icon": "📦", "title": "Box-кейтеринг", "desc": "Готовые наборы еды в удобных боксах для встреч." }
+    ],
+    "dishesTitle": "Наши Шедевры",
+    "dishes": [
+      { "name": "Плов 'Ташкентский'", "img": "https://images.unsplash.com/photo-1633945274405-b6c8069047b0?q=80&w=600", "desc": "Праздничный плов с нежной говядиной и нутом." },
+      { "name": "Самса Тандырная", "img": "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?q=80&w=600", "desc": "Хрустящее слоеное тесто и много сочного мяса." },
+      { "name": "Манты с зеленью", "img": "https://images.unsplash.com/photo-1534422298391-e4f8c170db76?q=80&w=600", "desc": "Традиционные паровые манты." },
+      { "name": "Шашлык ассорти", "img": "https://images.unsplash.com/photo-1529692236671-f1f6e9460272?q=80&w=600", "desc": "Лучшее мясо, приготовленное на углях." }
+    ],
+    "contact": {
+      "title": "Заказать Кейтеринг",
+      "namePlace": "Ваше имя",
+      "emailPlace": "Ваш телефон или Email",
+      "msgPlace": "Ваши пожелания",
+      "submit": "Оставить заявку"
+    },
+    "footerRights": "Все права защищены."
+  },
+  "uz": {
+    "nav": ["Asosiy", "Biz haqimizda", "Afzalliklar", "Xizmatlar", "Menyu", "Lokatsiya", "Kontaktlar"],
+    "hero": {
+      "title": "ObedTime — Sizning Muvaffaqiyatingiz Mazasi!",
+      "description": "Toshkentdagi eng yaxshi keytering. Biz shunchaki ovqat emas, balki xodimlaringiz va mehmonlaringizga g'amxo'rlikni yetkazib beramiz."
+    },
+    "about": {
+      "title": "ObedTime kompaniyasi haqida",
+      "text1": "ObedTime — Toshkentdagi korporativ ovqatlanish bo'yicha yetakchi operator. Biz yo'limizni kichik oshxonadan boshladik va 5 yil ichida O'zbekistonning yirik kompaniyalari uchun ishonchli hamkorga aylandik.",
+      "text2": "Bizning maqsadimiz — har bir ofisda sifatli va mazali ovqatlanishni ta'minlash. Biz faqat 'Halol' mahsulotlardan foydalanamiz."
+    },
+    "stats": [
+      { "value": "150+", "label": "Mijoz kompaniyalar" },
+      { "value": "1000+", "label": "Kunlik porsiyalar" },
+      { "value": "50+", "label": "Professional oshpazlar" }
+    ],
+    "featuresTitle": "Nega bizni tanlashadi?",
+    "features": [
+      { "icon": "⭐", "title": "Yuqori sifat", "desc": "Faqat yangi masalliqlar va qat'iy nazorat." },
+      { "icon": "🚚", "title": "Tezkor yetkazib berish", "desc": "Har doim o'z vaqtida, issiq va mazali." },
+      { "icon": "📜", "title": "Turli xil menyu", "desc": "Bizning arsenalimizda 200 dan ortiq taomlar." },
+      { "icon": "💎", "title": "Individual yondashuv", "desc": "Budjetingiz va xohishingizga mos menyu." }
+    ],
+    "services": [
+      { "icon": "🍱", "title": "Ofisga tushlik", "desc": "Xodimlar uchun muvozanatlangan tushliklar." },
+      { "icon": "🏢", "title": "Korporativ oshxona", "desc": "Oshxonangizni to'liq boshqarish." },
+      { "icon": "🥂", "title": "Furshet va Banketlar", "desc": "Har qanday miqyosdagi bayramlarni tashkil etish." },
+      { "icon": "📦", "title": "Box-keytering", "desc": "Uchrashuvlar uchun qulay bokslardagi taomlar." }
+    ],
+    "dishesTitle": "Bizning Shoh Asarlarimiz",
+    "dishes": [
+      { "name": "Toshkent Palovi", "img": "https://images.unsplash.com/photo-1633945274405-b6c8069047b0?q=80&w=600", "desc": "Go'sht va no'xatli bayramona palov." },
+      { "name": "Tandir Somsa", "img": "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?q=80&w=600", "desc": "Qat-qat xamir va sershira go'sht." },
+      { "name": "Manti", "img": "https://images.unsplash.com/photo-1534422298391-e4f8c170db76?q=80&w=600", "desc": "An'anaviy bug'da pishgan manti." },
+      { "name": "Shashlik assorti", "img": "https://images.unsplash.com/photo-1529692236671-f1f6e9460272?q=80&w=600", "desc": "Cho'g'da pishgan eng sara go'shtlar." }
+    ],
+    "contact": {
+      "title": "Keyteringga buyurtma bering",
+      "namePlace": "Ismingiz",
+      "emailPlace": "Telefoningiz yoki Email",
+      "msgPlace": "Xohishingiz",
+      "submit": "So'rov qoldirish"
+    },
+    "footerRights": "Barcha huquqlar himoyalangan."
+  },
+  "en": {
+    "nav": ["Home", "About", "Features", "Services", "Menu", "Location", "Contacts"],
+    "hero": {
+      "title": "ObedTime — The Taste of Your Success!",
+      "description": "The best catering in Tashkent. We deliver not just food, but care for your employees and guests. Fresh products and impeccable service."
+    },
+    "about": {
+      "title": "About ObedTime",
+      "text1": "ObedTime is a leading corporate catering operator in Tashkent. We started our journey from a small kitchen and have grown into a reliable partner.",
+      "text2": "Our mission is to make high-quality and tasty food accessible in every office. We use only 'Halal' local products."
+    },
+    "stats": [
+      { "value": "150+", "label": "Client Companies" },
+      { "value": "1000+", "label": "Portions Daily" },
+      { "value": "50+", "label": "Professional Chefs" }
+    ],
+    "featuresTitle": "Why Choose Us?",
+    "features": [
+      { "icon": "⭐", "title": "High Quality", "desc": "Fresh ingredients and strict control." },
+      { "icon": "🚚", "title": "Fast Delivery", "desc": "Always on time, hot and appetizing." },
+      { "icon": "📜", "title": "Diverse Menu", "desc": "More than 200 dishes in our arsenal." },
+      { "icon": "💎", "title": "Individual Approach", "desc": "Menu tailored to your budget." }
+    ],
+    "services": [
+      { "icon": "🍱", "title": "Office Lunches", "desc": "Balanced complex lunches for staff." },
+      { "icon": "🏢", "title": "Corporate Canteen", "desc": "Full management of your food point." },
+      { "icon": "🥂", "title": "Events & Banquets", "desc": "Organization of events of any scale." },
+      { "icon": "📦", "title": "Box-Catering", "desc": "Ready-to-eat sets for meetings." }
+    ],
+    "dishesTitle": "Our Masterpieces",
+    "dishes": [
+      { "name": "Tashkent Plov", "img": "https://images.unsplash.com/photo-1633945274405-b6c8069047b0?q=80&w=600", "desc": "Festive plov with tender beef." },
+      { "name": "Tandoor Somsa", "img": "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?q=80&w=600", "desc": "Crispy pastry and juicy meat." },
+      { "name": "Manti", "img": "https://images.unsplash.com/photo-1534422298391-e4f8c170db76?q=80&w=600", "desc": "Traditional steamed dumplings." },
+      { "name": "Shashlik Assortment", "img": "https://images.unsplash.com/photo-1529692236671-f1f6e9460272?q=80&w=600", "desc": "Best meat cooked on charcoal." }
+    ],
+    "contact": {
+      "title": "Order Catering",
+      "namePlace": "Your Name",
+      "emailPlace": "Phone or Email",
+      "msgPlace": "Your Wishes",
+      "submit": "Submit Request"
+    },
+    "footerRights": "All rights reserved."
+  }
+}
